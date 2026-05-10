@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PublishAot>true</PublishAot>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>GammaEngine</AssemblyName>
+    <RootNamespace>GammaEngine.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GammaEngine.Core\GammaEngine.Core.csproj" />
+    <ProjectReference Include="..\GammaEngine.Infrastructure\GammaEngine.Infrastructure.csproj" />
+    <ProjectReference Include="..\GammaEngine.Strategies\GammaEngine.Strategies.csproj" />
+    <ProjectReference Include="..\GammaEngine.Execution\GammaEngine.Execution.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="9.0.0" />
+    <PackageReference Include="System.Reactive" Version="6.0.1" />
+  </ItemGroup>
+</Project>

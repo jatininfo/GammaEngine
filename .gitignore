@@ -1,0 +1,23 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+publish/
+
+## Secrets — NEVER commit API keys
+*.env
+.env
+appsettings.*.json
+secrets.json
+
+## Logs & data
+*.csv
+*.log
+LocalApplicationData/
+
+## OS
+.DS_Store
+Thumbs.db
