@@ -23,6 +23,7 @@ public sealed class TradingRunner : IAsyncDisposable
     private readonly IBroker _dataBroker;
     private readonly StrategyOrchestrator _orchestrator;
     private readonly SmartRouter _router;
+    private readonly SignalApprovalCoordinator _coordinator;
     private readonly RiskManager _risk;
     private readonly ILogger<TradingRunner> _logger;
 
@@ -31,19 +32,21 @@ public sealed class TradingRunner : IAsyncDisposable
 
     // Config
     private const string Underlying      = "NIFTY";
-    private const int    OrderQuantity   = 50;     // 1 lot Nifty
-    private const int    PollIntervalSec = 5;
+    private const int    OrderQuantity   = 65;     // 1 lot Nifty
+    private const int    PollIntervalSec = 30;
 
     public TradingRunner(
         IBroker dataBroker,
         StrategyOrchestrator orchestrator,
         SmartRouter router,
+        SignalApprovalCoordinator coordinator,
         RiskManager risk,
         ILogger<TradingRunner> logger)
     {
         _dataBroker   = dataBroker;
         _orchestrator = orchestrator;
         _router       = router;
+        _coordinator  = coordinator;
         _risk         = risk;
         _logger       = logger;
     }
@@ -61,14 +64,14 @@ public sealed class TradingRunner : IAsyncDisposable
 
         // Reactive polling: emit a MarketSnapshot every PollIntervalSec seconds
         _subscription = Observable
-            .Interval(TimeSpan.FromSeconds(PollIntervalSec))
+            .Interval(TimeSpan.FromSeconds(60))
             //.Where(_ => IsMarketOpen())
             .SelectMany(_ => Observable.FromAsync(ct =>
                 _dataBroker.GetOptionChainAsync(Underlying, 0, ct)))
             .Do(snap => UpdateMtm(linked.Token))
             .SelectMany(snap => _orchestrator.Process(snap).ToObservable())
             .Subscribe(
-                signal => _ = _router.RouteAsync(signal, OrderQuantity, linked.Token),
+                signal => _ = _coordinator.ProcessAndRouteAsync(new[] { signal }, linked.Token),
                 ex     => _logger.LogError(ex, "Reactive pipeline error"),
                 ()     => _logger.LogInformation("Reactive pipeline completed.")
             );

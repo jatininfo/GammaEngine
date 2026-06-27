@@ -1,7 +1,6 @@
-
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.8.11912.234 insiders
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GammaEngine.Core", "GammaEngine.Core\GammaEngine.Core.csproj", "{A1B2C3D4-0001-0001-0001-000000000001}"
 EndProject
@@ -12,6 +11,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GammaEngine.Execution", "GammaEngine.Execution\GammaEngine.Execution.csproj", "{A1B2C3D4-0004-0004-0004-000000000004}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GammaEngine.App", "GammaEngine.App\GammaEngine.App.csproj", "{A1B2C3D4-0005-0005-0005-000000000005}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GammaEngine.Desktop", "GammaEngine.Desktop\GammaEngine.Desktop.csproj", "{F258FACC-BB9E-5635-7D80-1501668F2F4A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,5 +40,12 @@ Global
 		{A1B2C3D4-0005-0005-0005-000000000005}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A1B2C3D4-0005-0005-0005-000000000005}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A1B2C3D4-0005-0005-0005-000000000005}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F258FACC-BB9E-5635-7D80-1501668F2F4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F258FACC-BB9E-5635-7D80-1501668F2F4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F258FACC-BB9E-5635-7D80-1501668F2F4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F258FACC-BB9E-5635-7D80-1501668F2F4A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 EndGlobal

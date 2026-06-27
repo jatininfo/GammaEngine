@@ -21,8 +21,8 @@ public sealed class BrokerFactory
     {
         //var token    = Env("DHAN_ACCESS_TOKEN");
         //var clientId = Env("DHAN_CLIENT_ID");
-        var token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkaGFuIiwicGFydG5lcklkIjoiIiwiZXhwIjoxNzc3ODIzNTE4LCJpYXQiOjE3Nzc3MzcxMTgsInRva2VuQ29uc3VtZXJUeXBlIjoiU0VMRiIsIndlYmhvb2tVcmwiOiIiLCJkaGFuQ2xpZW50SWQiOiIxMTAzNzg4NzgwIn0.c6SRP8m9-k7cUKwnQTCOYrtVyTzEnIG6RBm3qLrca7BSl81n7uQLvx-zElh8BctYxXvOa27WN8nrDv6fq-A95w";
-        var clientId = "2605024887";
+        var token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkaGFuIiwicGFydG5lcklkIjoiIiwiZXhwIjoxNzgyMDI2NzkyLCJpYXQiOjE3ODE5NDAzOTIsInRva2VuQ29uc3VtZXJUeXBlIjoiU0VMRiIsIndlYmhvb2tVcmwiOiIiLCJkaGFuQ2xpZW50SWQiOiIxMTAzNzg4NzgwIn0.Ik0MmyQoaTQYtsm9THZ2-PihttsyjG8OrIWlIeLTcEMqF4zYJsMAqeNAg-6YkmfrdlYHYfOGez1IQrgOl4W8_A";
+        var clientId = "1103788780";
 
         var client   = new DhanClient(token, clientId, _loggers.CreateLogger<DhanClient>());
         _registry["Dhan"] = client;

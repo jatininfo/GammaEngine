@@ -1,0 +1,64 @@
+<Window x:Class="GammaEngine.Desktop.Windows.TradeApprovalDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Trade Approval" Height="400" Width="500"
+        Background="#1e1e1e" Foreground="#ffffff"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Grid Margin="20">
+        <StackPanel VerticalAlignment="Stretch">
+            <TextBlock Text="Trade Approval Required" FontSize="18" FontWeight="Bold" Foreground="#4CAF50"/>
+
+            <Border BorderBrush="#444" BorderThickness="1" Margin="0,15,0,15" Padding="10" Background="#2d2d2d">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                        <TextBlock Text="Strategy:" Width="100" FontWeight="Bold"/>
+                        <TextBlock Name="StrategyText" Text="--"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                        <TextBlock Text="Instrument:" Width="100" FontWeight="Bold"/>
+                        <TextBlock Name="InstrumentText" Text="--"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                        <TextBlock Text="Type:" Width="100" FontWeight="Bold"/>
+                        <TextBlock Name="OptionTypeText" Text="--"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                        <TextBlock Text="Strike:" Width="100" FontWeight="Bold"/>
+                        <TextBlock Name="StrikeText" Text="--"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                        <TextBlock Text="LTP:" Width="100" FontWeight="Bold"/>
+                        <TextBlock Name="LtpText" Text="--"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                        <TextBlock Text="Limit Price:" Width="100" FontWeight="Bold"/>
+                        <TextBlock Name="LimitPriceText" Text="--"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                        <TextBlock Text="Strength:" Width="100" FontWeight="Bold"/>
+                        <TextBlock Name="StrengthText" Text="--"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Rationale:" FontWeight="Bold" Margin="0,10,0,5"/>
+            <TextBlock Name="RationaleText" Text="--" TextWrapping="Wrap" Foreground="#aaa"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                <TextBlock Text="Quantity:" Width="80" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBox Name="QuantityInput" Width="100" Height="35" Padding="5" 
+                         Background="#2d2d2d" Foreground="#ffffff" PreviewTextInput="QuantityInput_PreviewTextInput"/>
+                <TextBlock Text="contracts" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,30,0,0" HorizontalAlignment="Right">
+                <Button Name="ApproveButton" Content="Approve" Width="100" Height="40" 
+                        Background="#4CAF50" Foreground="#ffffff" Click="ApproveButton_Click" FontWeight="Bold" Margin="0,0,8,0"/>
+                <Button Name="RejectButton" Content="Reject" Width="100" Height="40" 
+                        Background="#f44336" Foreground="#ffffff" Click="RejectButton_Click" FontWeight="Bold"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -30,4 +30,19 @@ public interface IBroker
 
     /// <summary>Returns live P&L for the session.</summary>
     Task<decimal> GetDayMtmAsync(CancellationToken ct = default);
+
+    /// <summary>Returns fund limit details including available balance for trading.</summary>
+    Task<FundLimit?> GetFundLimitAsync(CancellationToken ct = default);
+
+    /// <summary>Returns all open positions from broker.</summary>
+    Task<List<BrokerPosition>> GetPositionsAsync(CancellationToken ct = default);
+
+    /// <summary>Returns all orders (pending, completed, rejected) from broker.</summary>
+    Task<List<BrokerOrder>> GetOrdersAsync(CancellationToken ct = default);
+
+    /// <summary>Returns all holdings (delivery positions) from broker.</summary>
+    Task<List<BrokerHolding>> GetHoldingsAsync(CancellationToken ct = default);
+
+    /// <summary>Search instruments by symbol query and optional exchange segment.</summary>
+    Task<List<SearchableInstrument>> SearchInstrumentsAsync(string query, string? exchangeSegment = null, CancellationToken ct = default);
 }

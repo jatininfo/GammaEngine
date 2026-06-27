@@ -1,6 +1,7 @@
 using GammaEngine.App;
 using GammaEngine.Core.Interfaces;
 using GammaEngine.Execution;
+using GammaEngine.Execution.Interfaces;
 using GammaEngine.Infrastructure.Brokers;
 using GammaEngine.Infrastructure.Persistence;
 using GammaEngine.Strategies;
@@ -8,15 +9,15 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 // ── Banner ────────────────────────────────────────────────────────────────────
-Console.WriteLine("""
-  ██████╗  █████╗ ███╗   ███╗███╗   ███╗ █████╗ ███████╗███╗   ██╗ ██████╗ ██╗███╗   ██╗███████╗
- ██╔════╝ ██╔══██╗████╗ ████║████╗ ████║██╔══██╗██╔════╝████╗  ██║██╔════╝ ██║████╗  ██║██╔════╝
- ██║  ███╗███████║██╔████╔██║██╔████╔██║███████║█████╗  ██╔██╗ ██║██║  ███╗██║██╔██╗ ██║█████╗  
- ██║   ██║██╔══██║██║╚██╔╝██║██║╚██╔╝██║██╔══██║██╔══╝  ██║╚██╗██║██║   ██║██║██║╚██╗██║██╔══╝  
- ╚██████╔╝██║  ██║██║ ╚═╝ ██║██║ ╚═╝ ██║██║  ██║███████╗██║ ╚████║╚██████╔╝██║██║ ╚████║███████╗
-  ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚═╝     ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝╚═╝  ╚═══╝╚══════╝
-  2026 | Gamma-Velocity Breakout | Nifty 50 Option Buying
-""");
+//Console.WriteLine("""
+//  ██████╗  █████╗ ███╗   ███╗███╗   ███╗ █████╗ ███████╗███╗   ██╗ ██████╗ ██╗███╗   ██╗███████╗
+// ██╔════╝ ██╔══██╗████╗ ████║████╗ ████║██╔══██╗██╔════╝████╗  ██║██╔════╝ ██║████╗  ██║██╔════╝
+// ██║  ███╗███████║██╔████╔██║██╔████╔██║███████║█████╗  ██╔██╗ ██║██║  ███╗██║██╔██╗ ██║█████╗  
+// ██║   ██║██╔══██║██║╚██╔╝██║██║╚██╔╝██║██╔══██║██╔══╝  ██║╚██╗██║██║   ██║██║██║╚██╗██║██╔══╝  
+// ╚██████╔╝██║  ██║██║ ╚═╝ ██║██║ ╚═╝ ██║██║  ██║███████╗██║ ╚████║╚██████╔╝██║██║ ╚████║███████╗
+//  ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚═╝     ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝╚═╝  ╚═══╝╚══════╝
+//  2026 | Gamma-Velocity Breakout | Nifty 50 Option Buying
+//""");
 
 // ── Dependency Injection ──────────────────────────────────────────────────────
 var services = new ServiceCollection();
@@ -46,6 +47,7 @@ services.AddSingleton(sp =>
 
 // Strategies
 services.AddSingleton<IStrategy, GammaVelocityStrategy>();
+services.AddSingleton<IStrategy, BBSqueezeRsiStrategy>();
 services.AddSingleton<StrategyOrchestrator>();
 
 // Execution
@@ -58,6 +60,11 @@ services.AddSingleton(sp =>
     return new SmartRouter(brokers, risk, logger);
 });
 
+// Approval / interactive flow
+services.AddSingleton<IDesktopNotifier, DesktopModalNotifier>();
+services.AddSingleton<IApprovalService, ApprovalService>();
+services.AddSingleton<SignalApprovalCoordinator>();
+
 // Tick logger
 services.AddSingleton<TickLogger>();
 
@@ -67,6 +74,8 @@ services.AddSingleton<TradingRunner>();
 var provider = services.BuildServiceProvider();
 
 // ── Start ─────────────────────────────────────────────────────────────────────
+
+//await DhanApiTestSample.TestAllApisAsync();
 using var cts = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) => { e.Cancel = true; cts.Cancel(); };
 
